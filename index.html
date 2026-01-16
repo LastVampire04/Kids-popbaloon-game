@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pop & Learn - Fun Learning Game</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            touch-action: none;
+        }
+
+        .stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: rise linear forwards;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2),
+                        inset 10px 10px 20px rgba(255,255,255,0.3),
+                        0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+
+        .bubble:active {
+            transform: scale(0.95);
+        }
+
+        .balloon {
+            position: absolute;
+            cursor: pointer;
+            animation: rise linear forwards;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+
+        .balloon-body {
+            width: 100px;
+            height: 120px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .balloon-body::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            top: 20px;
+            left: 25px;
+        }
+
+        .balloon-string {
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+            margin: 0 auto;
+        }
+
+        @keyframes rise {
+            0% { 
+                transform: translateY(120vh) rotate(-2deg); 
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-140vh) rotate(2deg); 
+                opacity: 1;
+            }
+        }
+
+        .pop-animation {
+            animation: pop 0.4s ease-out forwards;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .particles {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: particle-burst 0.6s ease-out forwards;
+        }
+
+        @keyframes particle-burst {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        .score-board {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .mode-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .mode-btn {
+            background: rgba(255,255,255,0.95);
+            padding: 12px 20px;
+            border-radius: 15px;
+            border: 3px solid transparent;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .mode-btn.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            animation: celebrate 1s ease-out;
+            pointer-events: none;
+            z-index: 2000;
+        }
+
+        @keyframes celebrate {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2) rotate(180deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); opacity: 0; }
+        }
+
+        .sound-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+
+        .sound-toggle:active {
+            transform: scale(0.9);
+        }
+
+        @media (max-width: 640px) {
+            .bubble, .balloon-body {
+                font-size: 2rem;
+            }
+            .score-board {
+                font-size: 1.2rem;
+                padding: 10px 20px;
+            }
+            .mode-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="score-board">
+        Score: <span id="score">0</span> 🎯
+    </div>
+
+    <div class="mode-selector">
+        <button class="mode-btn active" onclick="setMode('alphabet', this)">abc</button>
+        <button class="mode-btn" onclick="setMode('numbers', this)">123</button>
+        <button class="mode-btn" onclick="setMode('mixed', this)">mixed</button>
+    </div>
+
+    <div class="sound-toggle" onclick="toggleSound()" id="soundBtn">
+        🔊
+    </div>
+
+    <div id="gameArea"></div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js');
+            });
+        }
+
+        let score = 0;
+        let mode = 'alphabet';
+        let soundEnabled = true;
+        const alphabets = 'abcdefghijklmnopqrstuvwxyz'.split('');
+        const numbers = '0123456789'.split('');
+        const colors = [
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+            'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+            'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            'linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%)',
+        ];
+
+        // Create stars background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function getRandomContent() {
+            if (mode === 'alphabet') {
+                return alphabets[Math.floor(Math.random() * alphabets.length)];
+            } else if (mode === 'numbers') {
+                return numbers[Math.floor(Math.random() * numbers.length)];
+            } else {
+                const all = [...alphabets, ...numbers];
+                return all[Math.floor(Math.random() * all.length)];
+            }
+        }
+
+        function speak(text) {
+            if (!soundEnabled) return;
+            
+            const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
+            // Clear, cute kid-friendly voice settings
+            utterance.rate = 0.75;
+            utterance.pitch = 1.8;
+            utterance.volume = 1;
+            
+            const voices = speechSynthesis.getVoices();
+            
+            // Prefer child-like or friendly female voices when available
+            const preferredVoice = voices.find(voice =>
+                voice.name.toLowerCase().includes('child') ||
+                voice.name.toLowerCase().includes('kid') ||
+                voice.name.toLowerCase().includes('junior') ||
+                voice.name.toLowerCase().includes('baby') ||
+                voice.name.toLowerCase().includes('girl') ||
+                voice.name.toLowerCase().includes('female') ||
+                voice.name.includes('Google UK English Female') ||
+                voice.name.includes('Google US English Female')
+            ) || voices.find(voice => voice.lang.startsWith('en'));
+            
+            if (preferredVoice) {
+                utterance.voice = preferredVoice;
+            }
+            
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utterance);
+        }
+
+        // Load voices
+        speechSynthesis.getVoices();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+        }
+
+        function createParticles(x, y, color) {
+            const particles = document.createElement('div');
+            particles.className = 'particles';
+            particles.style.left = x + 'px';
+            particles.style.top = y + 'px';
+            
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.background = color;
+                
+                const angle = (Math.PI * 2 * i) / 12;
+                const distance = 50 + Math.random() * 50;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+                
+                particles.appendChild(particle);
+            }
+            
+            document.body.appendChild(particles);
+            setTimeout(() => particles.remove(), 600);
+        }
+
+        function showCelebration(emoji) {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            celebration.textContent = emoji;
+            document.body.appendChild(celebration);
+            setTimeout(() => celebration.remove(), 1000);
+        }
+
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            
+            const size = 80 + Math.random() * 40;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * (window.innerWidth - size) + 'px';
+            bubble.style.top = '100%'; // Start below the screen
+            
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            bubble.style.background = color;
+            
+            const content = getRandomContent();
+            bubble.textContent = content;
+            bubble.dataset.content = content;
+            
+            // Slow rising speed
+            bubble.style.animationDuration = (12 + Math.random() * 6) + 's';
+            
+            bubble.addEventListener('click', function(e) {
+                e.preventDefault();
+                popItem(this, e.clientX || e.touches[0].clientX, e.clientY || e.touches[0].clientY);
+            });
+            
+            bubble.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                popItem(this, touch.clientX, touch.clientY);
+            });
+            
+            document.getElementById('gameArea').appendChild(bubble);
+            
+            setTimeout(() => {
+                if (bubble.parentNode) {
+                    bubble.remove();
+                }
+            }, 8000);
+        }
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            
+            const balloonBody = document.createElement('div');
+            balloonBody.className = 'balloon-body';
+            
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            balloonBody.style.background = color;
+            
+            const content = getRandomContent();
+            balloonBody.textContent = content;
+            balloon.dataset.content = content;
+            
+            const balloonString = document.createElement('div');
+            balloonString.className = 'balloon-string';
+            
+            balloon.appendChild(balloonBody);
+            balloon.appendChild(balloonString);
+            
+            balloon.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            balloon.style.top = '100%'; // Start below the screen
+            
+            // Slow rising speed
+            balloon.style.animationDuration = (14 + Math.random() * 8) + 's';
+            
+            balloon.addEventListener('click', function(e) {
+                e.preventDefault();
+                popItem(this, e.clientX || e.touches[0].clientX, e.clientY || e.touches[0].clientY);
+            });
+            
+            balloon.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                popItem(this, touch.clientX, touch.clientY);
+            });
+            
+            document.getElementById('gameArea').appendChild(balloon);
+            
+            setTimeout(() => {
+                if (balloon.parentNode) {
+                    balloon.remove();
+                }
+            }, 10000);
+        }
+
+        function popItem(element, x, y) {
+            if (element.classList.contains('pop-animation')) return;
+            
+            // Stop the rising animation immediately on pop
+            element.style.animationPlayState = 'paused';
+            
+            const content = element.dataset.content;
+            element.classList.add('pop-animation');
+            
+            // Speak the content
+            speak(content);
+            
+            // Create particles
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            createParticles(centerX, centerY, '#fff');
+            
+            // Update score
+            score++;
+            document.getElementById('score').textContent = score;
+            
+            // Show celebration
+            const emojis = ['🌟', '⭐', '✨', '🎉', '🎊', '💫'];
+            showCelebration(emojis[Math.floor(Math.random() * emojis.length)]);
+            
+            setTimeout(() => element.remove(), 400);
+        }
+
+        function setMode(newMode, element) {
+            mode = newMode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            // Clear existing items
+            document.getElementById('gameArea').innerHTML = '';
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundBtn').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function gameLoop() {
+            const random = Math.random();
+            if (random > 0.5) {
+                createBubble();
+            } else {
+                createBalloon();
+            }
+        }
+
+        // Initialize
+        createStars();
+        
+        // Start creating bubbles and balloons
+        setInterval(gameLoop, 1500);
+        
+        // Create initial items
+        for (let i = 0; i < 3; i++) {
+            setTimeout(() => {
+                if (Math.random() > 0.5) {
+                    createBubble();
+                } else {
+                    createBalloon();
+                }
+            }, i * 500);
+        }
+    </script>
+</body>
+</html>

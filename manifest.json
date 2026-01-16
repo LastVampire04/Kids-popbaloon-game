@@ -1,0 +1,21 @@
+{
+  "name": "Pop & Learn",
+  "short_name": "Pop & Learn",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "description": "A fun, premium learning game with popping bubbles and balloons for kids.",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABS3GwHAAAAkFBMVEUAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9iEwQMAAAALXRSTlMAAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhJg5D+8QAAAEoSURBVHja7dZbEoMgEATQZ1kE//8v2xD4xS2kLk3f7DDBwI7R43h4Q0BAAAAAAAAAAB4z6s5i5B1s3B1m2pTzM3Q4zqI5zG9XoH5d2+8o3gC1u9ZJ3l6f8d7N2w8c0cD8w9uG1k8oJ7Wl0tT4GmYwW1g2e4u7b5x0e8d8kHk6t7fJ8cSxUq4yq6G6xJq6q1K4n7g5Y0kRrS0m7cK1cG+g5s0s3P2hH6Oq9h9vQvH3k1u5s2z8g8m7oYt9Nq2y9m4r7E1i0o6eY7kR9m8pK9m1b0wAAAAAAAAAAgM8uC6YB4l9b4n0AAAAASUVORK5CYII=",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAM1BMVEUAAAD///////////////////////////////////////////////////////////////////+7u7vQ0NDx8fHj4+Pq6urp6enb29t7e3uWvFQ0AAABJ0lEQVR4nO2W2Q6DIAxFq1v3/7+z0bSx2zI0FJfJrXl1MZc2V5yA5s8m7Uu8gV5eZb7T+2k0i8s4mW6gq0v9l8vYlH7x1g3g9Q3bG9i2m3V1H1dF3n9aE1y5x6W0q3yW0Q0f3f1y8C0u0oQj5U3m9F0b3Yz2a9m4W8m1m3H1b3XG9W5m3l1p7uQ5w8v+uA1c8s9E7E1z/5o1z7mB2J7n3mZ0y7QyQw4mY1uE8n3wJk1q6sR4u0k0b1o4m1k9L4u0q3u2fT1QwN8wA3gAAAAAAAAAA4P4Gm5sY4i1iB0cAAAAASUVORK5CYII=",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
